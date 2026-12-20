@@ -1,0 +1,75 @@
+{
+  "debut": "2026-12-01",
+  "fin": "2026-12-30",
+  "rendezvous": "06:00",
+  "semaines": [
+    {
+      "du": "2026-12-01",
+      "au": "2026-12-06",
+      "seances": 5,
+      "repos": 2
+    },
+    {
+      "du": "2026-12-07",
+      "au": "2026-12-13",
+      "seances": 5,
+      "repos": 2
+    },
+    {
+      "du": "2026-12-14",
+      "au": "2026-12-20",
+      "seances": 5,
+      "repos": 2
+    },
+    {
+      "du": "2026-12-21",
+      "au": "2026-12-27",
+      "seances": 5,
+      "repos": 2
+    },
+    {
+      "du": "2026-12-28",
+      "au": "2026-12-30",
+      "seances": 2,
+      "repos": 1
+    }
+  ],
+  "jours": {
+    "2026-12-01": {
+      "statut": "succes",
+      "heure": "05:52",
+      "note": "Exemple : premier matin, à l'heure.",
+      "note_en": "Example: first morning, on time."
+    },
+    "2026-12-02": {
+      "statut": "succes",
+      "heure": "05:58"
+    },
+    "2026-12-03": {
+      "statut": "echec",
+      "note": "Exemple : réveil raté.",
+      "note_en": "Example: overslept."
+    },
+    "2026-12-04": {
+      "statut": "echec",
+      "sport": true,
+      "heure": "18:30",
+      "note": "Exemple : séance faite le soir.",
+      "note_en": "Example: trained in the evening."
+    },
+    "2026-12-05": {
+      "statut": "repos"
+    },
+    "2026-12-06": {
+      "statut": "repos",
+      "sport": true,
+      "note": "Exemple : jour de repos, petite séance quand même.",
+      "note_en": "Example: rest day, short session anyway."
+    },
+    "2026-12-07": {
+      "statut": "succes",
+      "heure": "05:55"
+    }
+  },
+  "maj": "2026-12-07T06:10:00+01:00"
+}

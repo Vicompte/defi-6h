@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Défi 6h00 · Lord Vicompte</title>
+<meta name="description" content="Au sport à 6h00, cinq matins par semaine, du 1er au 30 décembre 2026. Chaque matin est noté ici.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#100E17">
+<meta property="og:title" content="Défi 6h00 · Lord Vicompte">
+<meta property="og:description" content="Au sport à 6h00, cinq matins par semaine, du 1er au 30 décembre 2026.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100E17'/%3E%3Ccircle cx='32' cy='38' r='14' fill='%23FFC21A'/%3E%3Crect x='10' y='40' width='44' height='14' fill='%23100E17'/%3E%3Crect x='10' y='40' width='44' height='3' rx='1.5' fill='%23FFC21A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(fonts/archivo-latin.woff2) format("woff2");
+}
+:root {
+  --fond: #FFFFFF;
+  --encre: #100E17;
+  --encre-douce: #3B3550;
+  --ligne: #E4DFEE;
+  --nuit: #100E17;
+  --nuit-ligne: #3A3448;
+  --nuit-texte: #D9D2EA;
+  --soleil: #FFC21A;
+  --soleil-fonce: #C78F00;
+  --soleil-teinte: #FFF3CC;
+  --succes: #08843F;
+  --succes-fonce: #066632;
+  --echec: #D92D17;
+  --echec-fonce: #A8200C;
+  --repos: #3B4FE0;
+  --repos-teinte: #EAEDFF;
+  --sport-vif: #34E07F;
+  --sport-teinte: #E2F7EA;
+  --flamme: #FF7A1A;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 920px; margin: 0 auto; padding: 0 16px 56px; }
+@media (min-width: 720px) { .page { padding: 0 32px 72px; } }
+
+/* En-tête */
+.entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 8px; }
+.marque { font-weight: 800; font-stretch: 88%; font-size: 19px; letter-spacing: -0.01em; color: var(--encre); text-decoration: none; }
+.langues { display: inline-flex; border: 1.5px solid var(--encre); border-radius: 999px; padding: 2px; gap: 2px; }
+.langues button {
+  font: inherit; font-size: 15px; font-weight: 700; line-height: 1;
+  min-width: 48px; min-height: 44px; padding: 0 12px;
+  border: 0; border-radius: 999px; background: transparent; color: var(--encre); cursor: pointer;
+}
+.langues button[aria-pressed="true"] { background: var(--encre); color: #fff; }
+.langues button:focus-visible { outline: 2px solid var(--soleil-fonce); outline-offset: 2px; }
+
+/* Accroche */
+.accroche { padding: 36px 0 28px; }
+.sur { margin: 0 0 10px; font-size: 16px; font-weight: 650; color: var(--encre-douce); }
+h1 {
+  margin: 0;
+  font-weight: 850;
+  font-stretch: 70%;
+  font-size: clamp(56px, 15vw, 128px);
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+}
+h1 mark {
+  background: linear-gradient(var(--soleil), var(--soleil)) no-repeat 0 87.5% / 100% 36%;
+  color: inherit;
+  padding: 0 0.04em;
+  animation: surligner 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.55s both;
+}
+@keyframes surligner { from { background-size: 0% 36%; } }
+.chapo { margin: 20px 0 0; max-width: 36em; font-size: clamp(18px, 2.4vw, 21px); line-height: 1.45; color: var(--encre); }
+
+/* Tableau sombre */
+.tableau { position: relative; isolation: isolate; background: var(--nuit); color: #fff; border-radius: 20px; padding: 24px 20px; }
+/* Faisceau qui fait le tour du bloc (Border Beam) */
+.faisceau {
+  position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 2px; pointer-events: none; overflow: hidden;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.faisceau span {
+  position: absolute; width: 160px; aspect-ratio: 1;
+  background: linear-gradient(to left, var(--soleil), #FF7A1A 40%, transparent);
+  offset-path: rect(0 auto auto 0 round 20px);
+  animation: faisceau 9s linear infinite;
+}
+@keyframes faisceau { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@supports not (offset-path: rect(0 auto auto 0)) { .faisceau { display: none; } }
+.tab-haut { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 20px; align-items: center; }
+/* Anneau de progression (Animated Circular Progress Bar) */
+.anneau { position: relative; width: clamp(112px, 30vw, 168px); aspect-ratio: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.anneau svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.anneau circle { fill: none; stroke-width: 9; }
+.anneau .fond { stroke: var(--nuit-ligne); }
+.anneau .plein { stroke: var(--soleil); stroke-linecap: round; stroke-dasharray: 263.89; stroke-dashoffset: 263.89; transition: stroke-dashoffset 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s, opacity 0.2s; }
+.anneau.a-zero .plein { opacity: 0; }
+.anneau-centre { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.anneau-centre b { font-weight: 850; font-stretch: 72%; font-size: clamp(30px, 8vw, 46px); line-height: 1; font-variant-numeric: tabular-nums; }
+.anneau-centre b small { font-size: 0.5em; font-weight: 750; }
+.anneau-centre .anneau-lib { margin-top: 3px; font-size: 12px; font-weight: 600; color: var(--nuit-texte); line-height: 1.15; max-width: 6.2em; }
+@media (min-width: 720px) { .tableau { padding: 32px 36px; } }
+.tab-sur { margin: 0; font-size: 16px; font-weight: 600; color: var(--nuit-texte); }
+.tab-grand { margin: 6px 0 0; font-weight: 800; font-stretch: 80%; font-size: clamp(30px, 6.4vw, 48px); line-height: 1.02; letter-spacing: -0.01em; }
+.tab-grand .accent { color: var(--soleil); }
+.tab-sous { margin: 8px 0 0; font-size: 17px; color: var(--nuit-texte); }
+.bande { margin: 28px 0 0; padding: 20px 0 0; border-top: 1.5px solid var(--nuit-ligne); }
+.bande-titre { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nuit-texte); }
+.bande-titre i { width: 9px; height: 9px; border-radius: 50%; background: var(--soleil); flex: none; }
+.bande.sport .bande-titre i { background: var(--sport-vif); }
+.chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; margin: 14px 0 0; padding: 0; }
+@media (min-width: 720px) { .chiffres { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.chiffre { margin: 0; }
+.chiffre dt { font-size: 15px; font-weight: 600; color: var(--nuit-texte); }
+.chiffre dd { margin: 2px 0 0; font-weight: 850; font-stretch: 72%; font-size: clamp(44px, 9vw, 64px); line-height: 1; font-variant-numeric: tabular-nums; }
+.chiffre dd small { font-size: 0.42em; font-weight: 700; font-stretch: 90%; color: var(--nuit-texte); margin-left: 4px; }
+.chiffre.principal dd { color: var(--soleil); }
+.bande.sport .chiffre.principal dd { color: var(--sport-vif); display: flex; align-items: flex-end; gap: 6px; }
+/* Flamme de la série sport : vive quand la série tourne, éteinte à zéro. */
+.flamme { width: 0.62em; height: 0.78em; flex: none; margin-bottom: 0.06em; transform-origin: 50% 100%; animation: flamme 1.6s ease-in-out infinite; }
+.flamme path { fill: var(--flamme); }
+.flamme path + path { fill: var(--soleil); }
+.flamme.eteinte { animation: none; opacity: 0.35; filter: grayscale(1); }
+@keyframes flamme { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.07, 1.12) rotate(3deg); } }
+.jauge { display: flex; gap: 4px; margin: 22px 0 0; }
+.jauge span { flex: 1 1 0; height: 10px; border-radius: 3px; background: var(--nuit-ligne); transition: background-color 0.35s ease; transition-delay: calc(0.5s + var(--i, 0) * 35ms); }
+.jauge span.plein { background: var(--soleil); }
+.jauge-legende { margin: 8px 0 0; font-size: 14.5px; color: var(--nuit-texte); }
+
+/* Sections */
+section { margin-top: 48px; }
+h2 { margin: 0 0 18px; font-weight: 800; font-stretch: 80%; font-size: clamp(30px, 5vw, 40px); line-height: 1.05; letter-spacing: -0.01em; }
+
+/* Calendrier */
+.jours-semaine, .grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 720px) { .jours-semaine, .grille { gap: 10px; } }
+.jours-semaine { margin-bottom: 4px; }
+.jours-semaine span { text-align: center; font-size: 14px; font-weight: 700; color: var(--encre-douce); }
+.semaine { padding: 16px 0 0; }
+.semaine + .semaine { margin-top: 10px; border-top: 1.5px solid var(--ligne); }
+.sem-tete { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 10px; }
+.sem-nom { font-weight: 750; font-size: 17px; }
+.sem-nom span { font-weight: 500; color: var(--encre-douce); }
+.sem-score { display: flex; align-items: center; gap: 10px; }
+.sem-score b { font-weight: 800; font-stretch: 85%; font-size: 19px; font-variant-numeric: tabular-nums; }
+.sem-score .repos-compte { font-size: 14.5px; color: var(--encre-douce); }
+.sem-score .repos-compte.trop { color: var(--echec-fonce); font-weight: 700; }
+.pastille { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13.5px; font-weight: 700; line-height: 1.35; white-space: nowrap; border: 1.5px solid transparent; }
+.pastille.validee { background: var(--succes); border-color: var(--succes-fonce); color: #fff; }
+.pastille.manquee { background: var(--echec); border-color: var(--echec-fonce); color: #fff; }
+.pastille.en-cours { background: var(--soleil-teinte); border-color: var(--soleil-fonce); color: #6B4C00; }
+.pastille.a-venir { background: #fff; border-color: var(--ligne); color: var(--encre-douce); }
+.pastille.st-succes { background: var(--succes); border-color: var(--succes-fonce); color: #fff; }
+.pastille.st-echec { background: var(--echec); border-color: var(--echec-fonce); color: #fff; }
+.pastille.st-repos { background: var(--repos-teinte); border-color: var(--repos); color: var(--repos); }
+.pastille.st-sport { background: var(--sport-teinte); border-color: var(--succes); color: var(--succes-fonce); }
+.pastilles { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-start; gap: 6px; }
+
+.case {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  border: 1.5px solid var(--ligne);
+  background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 0;
+}
+@media (min-width: 720px) { .case { aspect-ratio: auto; height: 96px; border-radius: 14px; } }
+.case .num { position: absolute; top: 4px; left: 7px; font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; }
+@media (min-width: 720px) { .case .num { top: 8px; left: 11px; font-size: 15px; } }
+.case .ico { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; margin-top: 8px; }
+.case .ico svg { width: 100%; height: 100%; }
+.case .mot { display: none; }
+@media (min-width: 720px) {
+  .case .ico { width: 26px; height: 26px; margin-top: 4px; }
+  .case .mot { display: block; margin-top: 4px; font-size: 13px; font-weight: 700; }
+}
+.case.hors { border-color: transparent; background: transparent; }
+.case.succes { background: var(--succes); border-color: var(--succes-fonce); color: #fff; }
+.case.echec { background: var(--echec); border-color: var(--echec-fonce); color: #fff; }
+.case.repos { background: var(--repos-teinte); border-color: var(--repos); color: var(--repos); }
+.case.aujourdhui { border: 2px solid var(--encre); background: var(--soleil-teinte); }
+.case.aujourdhui::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none; animation: pulsation 1.5s ease-out infinite; }
+@keyframes pulsation { from { box-shadow: 0 0 0 0 rgba(199, 143, 0, 0.6); } to { box-shadow: 0 0 0 8px rgba(199, 143, 0, 0); } }
+.case.inconnu { border-style: dashed; border-color: #A79DBD; color: var(--encre-douce); }
+.case.inconnu .ico { font-weight: 800; font-size: 18px; }
+/* 6h00 raté mais séance faite plus tard : pastille verte dans le coin. */
+.badge-sport {
+  position: absolute; top: 3px; right: 3px; width: 17px; height: 17px; border-radius: 50%;
+  background: var(--sport-vif); color: var(--nuit); border: 2px solid #fff;
+  display: flex; align-items: center; justify-content: center;
+}
+.badge-sport svg { width: 11px; height: 11px; }
+@media (max-width: 359px) {
+  .badge-sport { top: 1px; right: 1px; width: 13px; height: 13px; border-width: 1.5px; }
+  .badge-sport svg { width: 8px; height: 8px; }
+}
+@media (min-width: 720px) {
+  .badge-sport { top: 7px; right: 8px; width: 24px; height: 24px; }
+  .badge-sport svg { width: 14px; height: 14px; }
+}
+
+.legende { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 15px; }
+.legende li { display: flex; align-items: center; gap: 8px; }
+.legende i { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--ligne); display: inline-block; }
+.legende i.succes { background: var(--succes); border-color: var(--succes-fonce); }
+.legende i.echec { background: var(--echec); border-color: var(--echec-fonce); }
+.legende i.repos { background: var(--repos-teinte); border-color: var(--repos); }
+.legende i.aujourdhui { background: var(--soleil-teinte); border: 2px solid var(--encre); }
+.legende i.inconnu { border-style: dashed; border-color: #A79DBD; }
+.legende i.sport { position: relative; background: #fff; }
+.legende i.sport::after { content: ""; position: absolute; top: -5px; right: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--sport-vif); border: 1.5px solid #fff; }
+
+/* Carnet */
+.carnet { list-style: none; margin: 0; padding: 0; }
+.carnet li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 0; border-top: 1.5px solid var(--ligne); }
+.carnet li:last-child { border-bottom: 1.5px solid var(--ligne); }
+.carnet .quand { font-weight: 700; }
+.carnet .detail { grid-column: 1 / -1; color: var(--encre-douce); font-size: 16px; overflow-wrap: anywhere; }
+.vide { margin: 0; color: var(--encre-douce); }
+
+/* Règles */
+.regles { margin: 0; padding-left: 1.3em; }
+.regles li { margin: 0 0 8px; padding-left: 4px; }
+.regles li::marker { font-weight: 800; }
+
+.pied { margin-top: 56px; padding-top: 18px; border-top: 1.5px solid var(--ligne); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 15px; color: var(--encre-douce); }
+.pied a { color: var(--encre); font-weight: 650; }
+.erreur { color: var(--echec); }
+
+.fondu { animation: fondu 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(0.1s + var(--i, 0) * 0.08s); }
+@keyframes fondu { from { opacity: 0; filter: blur(6px); transform: translateY(6px); } }
+.confettis { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fondu, h1 mark, .faisceau span, .case.aujourdhui::after, .flamme { animation: none; }
+  .faisceau { display: none; }
+  .anneau .plein, .jauge span { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="entete fondu" style="--i:0">
+    <span class="marque">Lord Vicompte</span>
+    <div class="langues" role="group" aria-label="Langue / Language">
+      <button type="button" data-langue="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+      <button type="button" data-langue="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="accroche fondu" style="--i:1">
+    <p class="sur" id="t-sur">Le défi de décembre 2026</p>
+    <h1 id="t-h1">Au sport à <mark>6h00</mark>.</h1>
+    <p class="chapo" id="t-chapo">Cinq matins par semaine, du mardi 1<sup>er</sup> au mercredi 30&nbsp;décembre. Chaque matin est noté ici, réussi ou raté.</p>
+  </div>
+
+  <div class="tableau fondu" id="tableau" style="--i:2">
+    <div class="faisceau" aria-hidden="true"><span></span></div>
+    <div class="tab-haut">
+      <div id="tab-texte"><p class="tab-sur">Chargement</p></div>
+      <div class="anneau a-zero" id="anneau" role="img" aria-label="">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fond" cx="50" cy="50" r="42"/><circle class="plein" id="anneau-plein" cx="50" cy="50" r="42"/></svg>
+        <div class="anneau-centre" aria-hidden="true"><b><span id="anneau-pct">0</span><small id="anneau-unite">&#8239;%</small></b><span class="anneau-lib" id="anneau-libelle">de l’objectif</span></div>
+      </div>
+    </div>
+    <div class="bande">
+      <p class="bande-titre"><i aria-hidden="true"></i><span id="b-6h">À 6h00</span></p>
+      <dl class="chiffres">
+        <div class="chiffre principal"><dt id="st-0">Séances réussies</dt><dd><span id="n-succes">0</span><small id="n-total">/ 22</small></dd></div>
+        <div class="chiffre"><dt id="st-1">Série en cours</dt><dd id="n-serie">0</dd></div>
+        <div class="chiffre"><dt id="st-2">Meilleure série</dt><dd id="n-meilleure">0</dd></div>
+        <div class="chiffre"><dt id="st-3">Matins ratés</dt><dd id="n-echec">0</dd></div>
+      </dl>
+      <div class="jauge" id="jauge" aria-hidden="true"></div>
+      <p class="jauge-legende" id="jauge-legende"></p>
+    </div>
+    <div class="bande sport">
+      <p class="bande-titre"><i aria-hidden="true"></i><span id="b-sport">Sport, à toute heure</span></p>
+      <dl class="chiffres">
+        <div class="chiffre principal"><dt id="ss-0">Série sport</dt><dd><span id="n-sport-serie">0</span><svg class="flamme eteinte" id="flamme" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 0c1.2 4.6 7.6 8.2 9.4 13.4C21.6 20 17 26 10 26S-1.4 20 .6 13.6C1.6 10.4 4 8.6 5 6c.8 2.4 1.4 3.8 3 4.6C8.6 7 8.8 3.6 10 0z"/><path d="M10 12.5c.6 2.4 4.4 4.4 4.4 8 0 2.8-2 4.5-4.4 4.5s-4.4-1.7-4.4-4.5c0-2.2 1.6-3.2 2.2-4.6.5 1 .9 1.6 1.7 2 0-2.2.1-3.8.5-5.4z"/></svg></dd></div>
+        <div class="chiffre"><dt id="ss-1">Meilleure série</dt><dd id="n-sport-meilleure">0</dd></div>
+        <div class="chiffre"><dt id="ss-2">Séances au total</dt><dd id="n-sport-total">0</dd></div>
+        <div class="chiffre"><dt id="ss-3">Hors 6h00</dt><dd id="n-sport-tard">0</dd></div>
+      </dl>
+    </div>
+    <p class="tab-sous erreur" id="tab-erreur" hidden></p>
+  </div>
+
+  <section class="fondu" style="--i:3" aria-labelledby="t-cal">
+    <h2 id="t-cal">Le calendrier</h2>
+    <div class="jours-semaine" id="jours-semaine" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    <div id="semaines"></div>
+    <ul class="legende" id="legende">
+      <li><i class="succes"></i><span>Au sport à 6h00</span></li>
+      <li><i class="echec"></i><span>Raté</span></li>
+      <li><i class="sport"></i><span>Sport fait hors 6h00</span></li>
+      <li><i class="repos"></i><span>Repos</span></li>
+      <li><i class="aujourdhui"></i><span>Aujourd’hui</span></li>
+      <li><i></i><span>À venir</span></li>
+      <li><i class="inconnu"></i><span>Pas encore noté</span></li>
+    </ul>
+  </section>
+
+  <section class="fondu" style="--i:4" aria-labelledby="t-carnet">
+    <h2 id="t-carnet">Le carnet</h2>
+    <div id="carnet"></div>
+  </section>
+
+  <section class="fondu" style="--i:5" aria-labelledby="t-regles">
+    <h2 id="t-regles">Les règles</h2>
+    <ol class="regles" id="regles">
+      <li>Être au sport à 6h00, pas en route.</li>
+      <li>Cinq séances par semaine, du lundi au dimanche, et deux jours de repos.</li>
+      <li>Les semaines incomplètes suivent la même cadence&nbsp;: 5 séances du 1<sup>er</sup> au 6&nbsp;décembre, 2 séances du 28 au 30.</li>
+      <li>Un jour sans séance qui n’est pas un repos compte comme raté.</li>
+      <li>Une séance plus tard dans la journée ne sauve pas le matin&nbsp;: il reste raté.</li>
+      <li>La série sport compte les séances à toute heure. Un repos dans le quota de la semaine ne la casse pas. Un jour sans sport, ou un repos de trop, la remet à zéro.</li>
+      <li>Objectif&nbsp;: <span id="objectif-total">22</span> séances en 30&nbsp;jours.</li>
+    </ol>
+  </section>
+
+  <footer class="pied fondu" style="--i:6">
+    <span id="maj"></span>
+    <span>Lord Vicompte · <a href="https://x.com/lordvicompte" rel="noopener">@lordvicompte</a></span>
+  </footer>
+</div>
+
+<script src="js/confetti.browser.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FUSEAU = "Europe/Brussels";
+  var CLE_LANGUE = "defi6h-langue";
+  var STATUTS = { succes: 1, echec: 1, repos: 1 };
+  var ICONES = {
+    succes: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    echec: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+    repos: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z" fill="currentColor"/></svg>',
+    inconnu: "?",
+    aujourdhui: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#C78F00"/></svg>',
+    badgeSport: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
+  function accent(s) { return '<span class="accent">' + s + "</span>"; }
+  function quantiemeFr(n) { return n === 1 ? "1er" : String(n); }
+
+  // Tous les textes de la page, en français et en anglais.
+  var T = {
+    fr: {
+      titre: "Défi 6h00 · Lord Vicompte",
+      sur: "Le défi de décembre 2026",
+      h1: "Au sport à <mark>6h00</mark>.",
+      chapo: "Cinq matins par semaine, du mardi 1<sup>er</sup> au mercredi 30&nbsp;décembre. Chaque matin est noté ici, réussi ou raté.",
+      chargement: "Chargement",
+      tCal: "Le calendrier", tCarnet: "Le carnet", tRegles: "Les règles",
+      joursSemaine: ["L", "M", "M", "J", "V", "S", "D"],
+      legende: ["Au sport à 6h00", "Raté", "Sport fait hors 6h00", "Repos", "Aujourd’hui", "À venir", "Pas encore noté"],
+      regles: function (total) {
+        return [
+          "Être au sport à 6h00, pas en route.",
+          "Cinq séances par semaine, du lundi au dimanche, et deux jours de repos.",
+          "Les semaines incomplètes suivent la même cadence&nbsp;: 5 séances du 1<sup>er</sup> au 6&nbsp;décembre, 2 séances du 28 au 30.",
+          "Un jour sans séance qui n’est pas un repos compte comme raté.",
+          "Une séance plus tard dans la journée ne sauve pas le matin&nbsp;: il reste raté.",
+          "La série sport compte les séances à toute heure. Un repos dans le quota de la semaine ne la casse pas. Un jour sans sport, ou un repos de trop, la remet à zéro.",
+          "Objectif&nbsp;: " + total + " séances en 30&nbsp;jours."
+        ];
+      },
+      mois: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+      moisCourt: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+      jours: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+      dateLongue: function (js, j, m) { return this.jours[js] + " " + quantiemeFr(j) + " " + this.mois[m]; },
+      periode: function (j1, j2, m2) { return quantiemeFr(j1) + " au " + j2 + " " + this.moisCourt[m2]; },
+      heure: function (h, mm) { return h + "h" + mm; },
+      delai: function (j, h, m) { return j > 0 ? j + " j " + h + " h" : h > 0 ? h + " h " + String(m).padStart(2, "0") + " min" : m + " min"; },
+      depart: function (demain, dl) { return "Départ " + (demain ? "demain" : "le " + dl); },
+      premier: function (d) { return "Premier rendez-vous dans " + d + "."; },
+      termine: "Défi terminé",
+      bilan: function (n, total) { return accent(n) + " " + (n > 1 ? "séances" : "séance") + " sur " + total + "."; },
+      atteint: "Objectif atteint.",
+      manque: function (k) { return "Il en manque " + k + "."; },
+      aujourdhui: function (dl, dernier) { return "Aujourd’hui, " + dl + (dernier ? ", dernier jour" : ""); },
+      auSport: function (h) { return "Au sport à " + accent(h) + "."; },
+      faite: "Séance faite, " + accent("à l’heure") + ".",
+      rate: "Raté ce matin.",
+      rateSport: "Raté à 6h00, " + accent("séance faite") + " plus tard.",
+      reposSport: "Jour de repos, " + accent("séance faite") + " quand même.",
+      serieSport: function (n) { return "Série sport&nbsp;: " + n + " séance" + (n > 1 ? "s" : "") + " de suite."; },
+      repart: function (h) { return "On repart demain à " + h + "."; },
+      repos: "Jour de repos.",
+      prochain: function (h) { return "Prochain rendez-vous demain à " + h + "."; },
+      dernierMatin: "C’était le dernier matin du défi.",
+      rdv: function (h) { return "Rendez-vous à " + accent(h) + "."; },
+      dans: function (d) { return "Dans " + d + "."; },
+      attente: "Résultat de ce matin en attente.",
+      stats: ["Séances réussies", "Série en cours", "Meilleure série", "Matins ratés"],
+      statsSport: ["Série sport", "Meilleure série", "Séances au total", "Hors 6h00"],
+      bandes: ["À 6h00", "Sport, à toute heure"],
+      // h = heure de la séance si elle a été notée (--heure), sinon chaîne vide.
+      detailSport: {
+        echec: function (h) { return h ? "Pas à 6h00, mais séance faite à " + h + "." : "Pas à 6h00, mais séance faite plus tard dans la journée."; },
+        repos: function (h) { return h ? "Séance faite quand même à " + h + ", un jour de repos." : "Séance faite quand même, un jour de repos."; }
+      },
+      caseSport: "raté à 6h00, sport fait plus tard",
+      jauge: function (s, t, r) { return s + " sur " + t + " · " + r + " jour" + (r > 1 ? "s" : "") + " de repos pris"; },
+      erreurMaj: "Les dernières données n’ont pas pu être rechargées.",
+      indispo: ["Données indisponibles.", "Recharge la page dans un instant."],
+      semaine: function (i) { return "Semaine " + i; },
+      reposCompte: function (r, q) { return "repos " + r + "/" + q; },
+      etatsSem: { validee: "validée", manquee: "manquée", "en-cours": "en cours", "a-venir": "à venir" },
+      libelles: { succes: "réussi", echec: "raté", repos: "repos", futur: "à venir", aujourdhui: "aujourd’hui", inconnu: "non noté", sport: "sport fait", sportCase: "sport plus tard" },
+      vide: function (dl, h) { return "Rien de noté pour l’instant. Premier rendez-vous le " + dl + " à " + h + "."; },
+      arrive: function (h) { return "Arrivé à " + h + "."; },
+      maj: function (dl, h) { return "Mis à jour le " + dl + " à " + h + "."; },
+      sep: " : ",
+      unitePct: "\u202F%",
+      anneau: "de l’objectif",
+      anneauAria: function (pct, s, t) { return pct + "\u202F% de l’objectif, " + s + " séance" + (s > 1 ? "s" : "") + " sur " + t; }
+    },
+    en: {
+      titre: "6am Challenge · Lord Vicompte",
+      sur: "The December 2026 challenge",
+      h1: "Training at <mark>6am</mark>.",
+      chapo: "Five mornings a week, from Tuesday 1 to Wednesday 30&nbsp;December. Every morning is logged here, made or missed.",
+      chargement: "Loading",
+      tCal: "The calendar", tCarnet: "The log", tRegles: "The rules",
+      joursSemaine: ["M", "T", "W", "T", "F", "S", "S"],
+      legende: ["Training at 6am", "Missed", "Trained, not at 6am", "Rest", "Today", "Upcoming", "Not logged yet"],
+      regles: function (total) {
+        return [
+          "Be training at 6am, not on the way there.",
+          "Five sessions a week, Monday to Sunday, plus two rest days.",
+          "Partial weeks keep the same pace: 5 sessions from 1 to 6&nbsp;December, 2 sessions from 28 to 30.",
+          "A day without a session that isn’t a rest day counts as missed.",
+          "A session later in the day doesn’t save the morning: it still counts as missed.",
+          "The training streak counts sessions at any time. A rest day within the weekly allowance doesn’t break it. A day without training, or one rest day too many, resets it.",
+          "Goal: " + total + " sessions in 30&nbsp;days."
+        ];
+      },
+      mois: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      moisCourt: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      jours: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      dateLongue: function (js, j, m) { return this.jours[js] + " " + j + " " + this.mois[m]; },
+      periode: function (j1, j2, m2) { return j1 + " to " + j2 + " " + this.moisCourt[m2]; },
+      heure: function (h, mm) { var s = h < 12 ? "am" : "pm", h12 = h % 12 || 12; return mm === "00" ? h12 + s : h12 + ":" + mm + s; },
+      delai: function (j, h, m) { return j > 0 ? j + " d " + h + " h" : h > 0 ? h + " h " + String(m).padStart(2, "0") + " min" : m + " min"; },
+      depart: function (demain, dl) { return demain ? "Starts tomorrow" : "Starts on " + dl; },
+      premier: function (d) { return "First session in " + d + "."; },
+      termine: "Challenge over",
+      bilan: function (n, total) { return accent(n) + " " + (n === 1 ? "session" : "sessions") + " out of " + total + "."; },
+      atteint: "Goal reached.",
+      manque: function (k) { return k + " short of the goal."; },
+      aujourdhui: function (dl, dernier) { return "Today, " + dl + (dernier ? ", last day" : ""); },
+      auSport: function (h) { return "Training at " + accent(h) + "."; },
+      faite: "Session done, " + accent("on time") + ".",
+      rate: "Missed this morning.",
+      rateSport: "Missed 6am, " + accent("trained later") + ".",
+      reposSport: "Rest day, " + accent("trained anyway") + ".",
+      serieSport: function (n) { return "Training streak: " + n + " session" + (n === 1 ? "" : "s") + " in a row."; },
+      repart: function (h) { return "Back at it tomorrow at " + h + "."; },
+      repos: "Rest day.",
+      prochain: function (h) { return "Next session tomorrow at " + h + "."; },
+      dernierMatin: "That was the last morning of the challenge.",
+      rdv: function (h) { return "Session at " + accent(h) + "."; },
+      dans: function (d) { return "In " + d + "."; },
+      attente: "This morning’s result is pending.",
+      stats: ["Sessions made", "Current streak", "Best streak", "Mornings missed"],
+      statsSport: ["Training streak", "Best streak", "Total sessions", "Not at 6am"],
+      bandes: ["At 6am", "Training, any time"],
+      detailSport: {
+        echec: function (h) { return h ? "Not at 6am, but trained at " + h + "." : "Not at 6am, but trained later in the day."; },
+        repos: function (h) { return h ? "Trained anyway at " + h + ", on a rest day." : "Trained anyway, on a rest day."; }
+      },
+      caseSport: "missed 6am, trained later",
+      jauge: function (s, t, r) { return s + " of " + t + " · " + r + " rest day" + (r === 1 ? "" : "s") + " taken"; },
+      erreurMaj: "The latest data could not be reloaded.",
+      indispo: ["Data unavailable.", "Reload the page in a moment."],
+      semaine: function (i) { return "Week " + i; },
+      reposCompte: function (r, q) { return "rest " + r + "/" + q; },
+      etatsSem: { validee: "complete", manquee: "missed", "en-cours": "in progress", "a-venir": "upcoming" },
+      libelles: { succes: "done", echec: "missed", repos: "rest", futur: "upcoming", aujourdhui: "today", inconnu: "not logged", sport: "trained", sportCase: "trained later" },
+      vide: function (dl, h) { return "Nothing logged yet. First session on " + dl + " at " + h + "."; },
+      arrive: function (h) { return "Arrived at " + h + "."; },
+      maj: function (dl, h) { return "Updated on " + dl + " at " + h + "."; },
+      sep: ": ",
+      unitePct: "%",
+      anneau: "of the goal",
+      anneauAria: function (pct, s, t) { return pct + "% of the goal, " + s + " of " + t + " sessions"; }
+    }
+  };
+
+  // Langue : lien ?lang=, sinon choix mémorisé, sinon langues du navigateur, sinon anglais.
+  function langueInitiale() {
+    try {
+      var p = new URLSearchParams(location.search).get("lang");
+      if (p && T[p]) return p;
+    } catch (e) {}
+    try {
+      var s = localStorage.getItem(CLE_LANGUE);
+      if (s && T[s]) return s;
+    } catch (e) {}
+    var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < prefs.length; i++) {
+      var code = String(prefs[i] || "").toLowerCase().slice(0, 2);
+      if (T[code]) return code;
+    }
+    return "en";
+  }
+
+  var langue = langueInitiale();
+  var L = T[langue];
+  var donnees = null;
+  var erreur = false;
+  var reduit = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var CIRCONFERENCE = 263.89;
+  var COULEURS = ["#FFC21A", "#FF8A1F", "#08843F", "#3B4FE0", "#D92D17"];
+  var tir = null, dejaFete = false;
+
+  // N'écrit le HTML que s'il change (évite de relancer les animations pour rien).
+  function ecrire(id, html) {
+    var el = document.getElementById(id);
+    if (el && el._html !== html) { el.innerHTML = html; el._html = html; }
+  }
+
+  // Chiffres qui défilent jusqu'à leur valeur (Number Ticker).
+  function animerNombre(id, cible, delaiMs) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var depart = el._valeur === undefined ? 0 : el._valeur;
+    if (el._valeur === cible) return;
+    el._valeur = cible;
+    if (el._raf) cancelAnimationFrame(el._raf);
+    if (reduit || depart === cible) { el.textContent = cible; return; }
+    var t0 = null, attente = el._dejaAnime ? 0 : (delaiMs || 0), duree = 1100;
+    el._dejaAnime = true;
+    function pas(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, Math.max(0, (t - t0 - attente) / duree));
+      var e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(depart + (cible - depart) * e);
+      if (k < 1) el._raf = requestAnimationFrame(pas);
+    }
+    el._raf = requestAnimationFrame(pas);
+  }
+
+  // Confettis (canvas-confetti hébergé sur place, sans worker pour rester dans la CSP).
+  function canon() {
+    if (tir || !window.confetti) return tir;
+    var cv = document.createElement("canvas");
+    cv.className = "confettis";
+    cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    tir = window.confetti.create(cv, { resize: true, useWorker: false });
+    return tir;
+  }
+  function tirer(o) { var c = canon(); if (c) c(Object.assign({ colors: COULEURS, disableForReducedMotion: true }, o)); }
+  function canonsLateraux() {
+    [0, 250, 500].forEach(function (d) {
+      setTimeout(function () {
+        tirer({ particleCount: 45, angle: 60, spread: 55, startVelocity: 60, origin: { x: 0, y: 0.65 } });
+        tirer({ particleCount: 45, angle: 120, spread: 55, startVelocity: 60, origin: { x: 1, y: 0.65 } });
+      }, d);
+    });
+  }
+  function feuArtifice(duree) {
+    var fin = Date.now() + duree;
+    var id = setInterval(function () {
+      var reste = fin - Date.now();
+      if (reste <= 0) return clearInterval(id);
+      var n = Math.max(1, Math.round(50 * (reste / duree)));
+      tirer({ particleCount: n, startVelocity: 30, spread: 360, ticks: 60, origin: { x: 0.1 + Math.random() * 0.2, y: Math.random() - 0.2 } });
+      tirer({ particleCount: n, startVelocity: 30, spread: 360, ticks: 60, origin: { x: 0.7 + Math.random() * 0.2, y: Math.random() - 0.2 } });
+    }, 250);
+  }
+  // Une fête par jour et par navigateur : matin réussi, plus fort si la semaine ou le défi est validé.
+  function feter(auj, c) {
+    if (dejaFete || reduit) return;
+    var cle, force;
+    if (auj > donnees.fin) {
+      if (c.succes < c.total) return;
+      cle = "fin"; force = 4000;
+    } else {
+      var j = jourStatut(auj);
+      if (!j || j.statut !== "succes") return;
+      var sem = semaineDe(auj), ok = 0;
+      if (sem >= 0) {
+        var s = donnees.semaines[sem];
+        Object.keys(donnees.jours).forEach(function (iso) {
+          var x = jourStatut(iso);
+          if (iso >= s.du && iso <= s.au && x && x.statut === "succes") ok++;
+        });
+      }
+      cle = auj;
+      force = c.succes >= c.total ? 4000 : (sem >= 0 && ok >= donnees.semaines[sem].seances ? 2000 : 0);
+    }
+    try {
+      if (localStorage.getItem("defi6h-fete") === cle) { dejaFete = true; return; }
+      localStorage.setItem("defi6h-fete", cle);
+    } catch (e) {}
+    dejaFete = true;
+    setTimeout(function () { if (force) feuArtifice(force); else canonsLateraux(); }, 900);
+  }
+
+  function versDate(iso) { var p = iso.split("-").map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2])); }
+  function versIso(d) { return d.toISOString().slice(0, 10); }
+  function ajouter(d, n) { return new Date(d.getTime() + n * 86400000); }
+  function dateLongue(iso) { var d = versDate(iso); return L.dateLongue(d.getUTCDay(), d.getUTCDate(), d.getUTCMonth()); }
+  function majuscule(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  // N'accepte que HH:MM : tout autre contenu est ignoré (jamais injecté dans la page).
+  function heure(hhmm) { var m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || "")); return m ? L.heure(Number(m[1]), m[2]) : ""; }
+  function echapper(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  function maintenant() {
+    var p = {};
+    new Intl.DateTimeFormat("en-GB", { timeZone: FUSEAU, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { iso: p.year + "-" + p.month + "-" + p.day, minutes: Number(p.hour) * 60 + Number(p.minute) };
+  }
+  // Le défi se joue en décembre : heure d'hiver de Bruxelles, UTC+1.
+  function instantRdv(iso, rdv) { return new Date(iso + "T" + rdv + ":00+01:00").getTime(); }
+  function delai(ms) {
+    var min = Math.max(0, Math.ceil(ms / 60000));
+    var j = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60;
+    return L.delai(j, h, m);
+  }
+
+  function jourStatut(iso) {
+    var j = donnees.jours && donnees.jours[iso];
+    return j && STATUTS[j.statut] ? j : null;
+  }
+  // Séance de sport ce jour-là, à 6h00 (succès) ou plus tard (raté ou repos marqué sport).
+  function aDuSport(j) { return !!j && (j.statut === "succes" || j.sport === true); }
+  function sportPlusTard(j) { return !!j && j.statut !== "succes" && j.sport === true; }
+  function etat(iso, auj) {
+    if (iso < donnees.debut || iso > donnees.fin) return "hors";
+    var j = jourStatut(iso);
+    if (j) return j.statut;
+    if (iso > auj) return "futur";
+    if (iso === auj) return "aujourdhui";
+    return "inconnu";
+  }
+  function joursDuDefi() {
+    var liste = [], d = versDate(donnees.debut), fin = versDate(donnees.fin);
+    while (d <= fin) { liste.push(versIso(d)); d = ajouter(d, 1); }
+    return liste;
+  }
+  function semaineDe(iso) {
+    for (var i = 0; i < donnees.semaines.length; i++) {
+      var s = donnees.semaines[i];
+      if (iso >= s.du && iso <= s.au) return i;
+    }
+    return -1;
+  }
+  function totalObjectif() {
+    var t = 0;
+    (donnees ? donnees.semaines : []).forEach(function (s) { t += s.seances; });
+    return t || 22;
+  }
+
+  function calculer(auj) {
+    var liste = joursDuDefi();
+    var c = { succes: 0, echec: 0, repos: 0, enCours: 0, meilleure: 0, total: totalObjectif(),
+      sport: 0, plusTard: 0, serieSport: 0, meilleureSport: 0 };
+    var cour = 0, arret = false, courS = 0, arretS = false, reposPris = {};
+    liste.forEach(function (iso) {
+      var e = etat(iso, auj);
+      var j = jourStatut(iso);
+      var sem = semaineDe(iso);
+      var sport = aDuSport(j);
+      if (e === "succes" || e === "repos") c[e]++;
+      // Règle 4 : un jour passé sans séance ni repos compte comme raté.
+      if (e === "echec" || e === "inconnu") c.echec++;
+      if (e === "repos") reposPris[sem] = (reposPris[sem] || 0) + 1;
+      // Une séance ne compte qu'une fois son jour arrivé.
+      if (sport && iso <= auj) c.sport++;
+      if (sportPlusTard(j) && iso <= auj) c.plusTard++;
+      // Le repos ne casse aucune série, sauf au-delà du quota de la semaine.
+      var reposTrop = e === "repos" && sem >= 0 && reposPris[sem] > donnees.semaines[sem].repos;
+      // Un jour à venir arrête les deux séries, même s'il porte déjà un repos posé à l'avance.
+      if (iso > auj) { arret = true; arretS = true; }
+      // Série à 6h00 : seuls les succès comptent.
+      if (!arret) {
+        if (e === "succes") { cour++; c.meilleure = Math.max(c.meilleure, cour); }
+        else if (e === "repos") { if (reposTrop) cour = 0; }
+        else if (e === "aujourdhui" || e === "futur") { arret = true; }
+        else { cour = 0; }
+      }
+      // Série sport : toute séance compte, à 6h00 ou plus tard.
+      if (!arretS) {
+        if (sport) { courS++; c.meilleureSport = Math.max(c.meilleureSport, courS); }
+        else if (e === "repos") { if (reposTrop) courS = 0; }
+        else if (e === "aujourdhui" || e === "futur") { arretS = true; }
+        else { courS = 0; }
+      }
+    });
+    c.enCours = cour;
+    c.serieSport = courS;
+    return c;
+  }
+
+  function rendreTableau(c) {
+    var n = maintenant();
+    var rdv = donnees.rendezvous;
+    var hRdv = heure(rdv);
+    var h = "";
+    if (n.iso < donnees.debut) {
+      var demain = versIso(ajouter(versDate(n.iso), 1)) === donnees.debut;
+      h += '<p class="tab-sur">' + L.depart(demain, dateLongue(donnees.debut)) + "</p>";
+      h += '<p class="tab-grand">' + majuscule(dateLongue(donnees.debut)) + ", " + accent(hRdv) + "</p>";
+      h += '<p class="tab-sous">' + L.premier(delai(instantRdv(donnees.debut, rdv) - Date.now())) + "</p>";
+    } else if (n.iso > donnees.fin) {
+      h += '<p class="tab-sur">' + L.termine + "</p>";
+      h += '<p class="tab-grand">' + L.bilan(c.succes, c.total) + "</p>";
+      h += '<p class="tab-sous">' + (c.succes >= c.total ? L.atteint : L.manque(c.total - c.succes)) + "</p>";
+    } else {
+      var j = jourStatut(n.iso);
+      var dernier = n.iso === donnees.fin;
+      var arrivee = j ? heure(j.heure) : "";
+      h += '<p class="tab-sur">' + L.aujourdhui(dateLongue(n.iso), dernier) + "</p>";
+      if (j && j.statut === "succes") {
+        h += '<p class="tab-grand">' + (arrivee ? L.auSport(arrivee) : L.faite) + "</p>";
+        if (dernier) h += '<p class="tab-sous">' + L.dernierMatin + "</p>";
+      } else if (j && j.statut === "echec" && j.sport === true) {
+        h += '<p class="tab-grand">' + L.rateSport + '</p><p class="tab-sous">' + L.serieSport(c.serieSport) + " " + (dernier ? L.dernierMatin : L.repart(hRdv)) + "</p>";
+      } else if (j && j.statut === "echec") {
+        h += '<p class="tab-grand">' + L.rate + '</p><p class="tab-sous">' + (dernier ? L.dernierMatin : L.repart(hRdv)) + "</p>";
+      } else if (j && j.statut === "repos" && j.sport === true) {
+        h += '<p class="tab-grand">' + L.reposSport + '</p><p class="tab-sous">' + L.serieSport(c.serieSport) + " " + (dernier ? L.dernierMatin : L.prochain(hRdv)) + "</p>";
+      } else if (j && j.statut === "repos") {
+        h += '<p class="tab-grand">' + L.repos + '</p><p class="tab-sous">' + (dernier ? L.dernierMatin : L.prochain(hRdv)) + "</p>";
+      } else {
+        var reste = instantRdv(n.iso, rdv) - Date.now();
+        if (reste > 0) {
+          h += '<p class="tab-grand">' + L.rdv(hRdv) + "</p>";
+          h += '<p class="tab-sous">' + L.dans(delai(reste)) + "</p>";
+        } else {
+          h += '<p class="tab-grand">' + L.attente + "</p>";
+        }
+      }
+    }
+    ecrire("tab-texte", h);
+
+    animerNombre("n-succes", c.succes, 350);
+    document.getElementById("n-total").textContent = "/ " + c.total;
+    animerNombre("n-serie", c.enCours, 350);
+    animerNombre("n-meilleure", c.meilleure, 350);
+    animerNombre("n-echec", c.echec, 350);
+    animerNombre("n-sport-serie", c.serieSport, 350);
+    animerNombre("n-sport-meilleure", c.meilleureSport, 350);
+    animerNombre("n-sport-total", c.sport, 350);
+    animerNombre("n-sport-tard", c.plusTard, 350);
+    document.getElementById("flamme").classList.toggle("eteinte", c.serieSport === 0);
+
+    var part = c.total ? Math.min(1, c.succes / c.total) : 0;
+    var pct = Math.round(part * 100);
+    animerNombre("anneau-pct", pct, 350);
+    var anneau = document.getElementById("anneau");
+    anneau.classList.toggle("a-zero", c.succes === 0);
+    anneau.setAttribute("aria-label", L.anneauAria(pct, c.succes, c.total));
+    document.getElementById("anneau-plein").style.strokeDashoffset = String(CIRCONFERENCE * (1 - part));
+
+    var jauge = document.getElementById("jauge");
+    if (jauge.children.length !== c.total) {
+      var segments = "";
+      for (var i = 0; i < c.total; i++) segments += '<span style="--i:' + i + '"></span>';
+      jauge.innerHTML = segments;
+      jauge.getBoundingClientRect();
+    }
+    for (var k = 0; k < jauge.children.length; k++) jauge.children[k].classList.toggle("plein", k < c.succes);
+    document.getElementById("jauge-legende").textContent = L.jauge(c.succes, c.total, c.repos);
+
+    var err = document.getElementById("tab-erreur");
+    err.hidden = !erreur;
+    err.textContent = erreur ? L.erreurMaj : "";
+  }
+
+  function rendreSemaines(auj) {
+    var h = "";
+    donnees.semaines.forEach(function (s, i) {
+      var du = versDate(s.du);
+      var lundi = ajouter(du, -((du.getUTCDay() + 6) % 7));
+      var cases = "", ok = 0, repos = 0, possibles = 0, commencee = false;
+      for (var k = 0; k < 7; k++) {
+        var iso = versIso(ajouter(lundi, k));
+        var e = (iso < s.du || iso > s.au) ? "hors" : etat(iso, auj);
+        if (e === "succes") ok++;
+        if (e === "repos") repos++;
+        // Un jour passé non noté compte comme raté (règle 4) : il n'est plus jouable.
+        if (e === "futur" || e === "aujourdhui") possibles++;
+        if (e !== "hors" && e !== "futur") commencee = true;
+        if (e === "hors") { cases += '<div class="case hors" aria-hidden="true"></div>'; continue; }
+        var d = versDate(iso).getUTCDate();
+        var tard = sportPlusTard(jourStatut(iso));
+        var mot = (e === "futur" || e === "inconnu") ? "" : (tard && e === "echec" ? L.libelles.sportCase : L.libelles[e]);
+        var aria = tard ? (e === "echec" ? L.caseSport : L.libelles[e] + ", " + L.libelles.sport) : L.libelles[e];
+        cases += '<div class="case ' + e + (tard ? " sport" : "") + '" role="listitem" aria-label="' + dateLongue(iso) + L.sep + aria + '">' +
+          '<span class="num">' + d + '</span><span class="ico">' + (ICONES[e] || "") + "</span>" +
+          (tard ? '<span class="badge-sport">' + ICONES.badgeSport + "</span>" : "") +
+          (mot ? '<span class="mot">' + mot + "</span>" : "") + "</div>";
+      }
+      var etatSem;
+      if (ok >= s.seances) etatSem = "validee";
+      else if (ok + possibles < s.seances) etatSem = "manquee";
+      else if (!commencee) etatSem = "a-venir";
+      else etatSem = "en-cours";
+      var au = versDate(s.au);
+      var periode = L.periode(du.getUTCDate(), au.getUTCDate(), au.getUTCMonth());
+      h += '<div class="semaine">' +
+        '<div class="sem-tete"><div class="sem-nom">' + L.semaine(i + 1) + " <span>· " + periode + "</span></div>" +
+        '<div class="sem-score"><b>' + ok + "/" + s.seances + '</b><span class="repos-compte' + (repos > s.repos ? " trop" : "") + '">' + L.reposCompte(repos, s.repos) + "</span>" +
+        '<span class="pastille ' + etatSem + '">' + L.etatsSem[etatSem] + "</span></div></div>" +
+        '<div class="grille" role="list">' + cases + "</div></div>";
+    });
+    document.getElementById("semaines").innerHTML = h;
+  }
+
+  function rendreCarnet() {
+    var cles = Object.keys(donnees.jours || {}).filter(function (iso) { return jourStatut(iso); }).sort().reverse();
+    if (!cles.length) {
+      document.getElementById("carnet").innerHTML = '<p class="vide">' + L.vide(dateLongue(donnees.debut), heure(donnees.rendezvous)) + "</p>";
+      return;
+    }
+    var h = '<ul class="carnet">';
+    cles.forEach(function (iso) {
+      var j = donnees.jours[iso];
+      var details = [];
+      var tard = sportPlusTard(j);
+      if (j.statut === "succes" && heure(j.heure)) details.push(L.arrive(heure(j.heure)));
+      if (tard && L.detailSport[j.statut]) details.push(L.detailSport[j.statut](heure(j.heure)));
+      // Note traduite si elle existe (note_en), sinon la note d'origine.
+      var note = (langue === "en" && j.note_en) ? j.note_en : j.note;
+      if (note) details.push(echapper(note));
+      h += '<li><span class="quand">' + majuscule(dateLongue(iso)) + "</span>" +
+        '<span class="pastilles"><span class="pastille st-' + j.statut + '">' + L.libelles[j.statut] + "</span>" +
+        (tard ? '<span class="pastille st-sport">' + L.libelles.sport + "</span>" : "") + "</span>" +
+        (details.length ? '<span class="detail">' + details.join(" ") + "</span>" : "") + "</li>";
+    });
+    document.getElementById("carnet").innerHTML = h + "</ul>";
+  }
+
+  function rendreMaj() {
+    var el = document.getElementById("maj");
+    if (!donnees.maj) { el.textContent = ""; return; }
+    var d = new Date(donnees.maj);
+    if (isNaN(d)) { el.textContent = ""; return; }
+    var p = {};
+    new Intl.DateTimeFormat("en-GB", { timeZone: FUSEAU, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    el.textContent = L.maj(dateLongue(p.year + "-" + p.month + "-" + p.day), L.heure(Number(p.hour), p.minute));
+  }
+
+  // Textes fixes de la page (en-tête, titres, légende, règles).
+  function appliquerStatique() {
+    document.documentElement.lang = langue;
+    document.title = L.titre;
+    ecrire("t-sur", L.sur);
+    ecrire("t-h1", L.h1);
+    ecrire("t-chapo", L.chapo);
+    for (var q = 0; q < 4; q++) {
+      document.getElementById("st-" + q).textContent = L.stats[q];
+      document.getElementById("ss-" + q).textContent = L.statsSport[q];
+    }
+    document.getElementById("b-6h").textContent = L.bandes[0];
+    document.getElementById("b-sport").textContent = L.bandes[1];
+    document.getElementById("anneau-libelle").textContent = L.anneau;
+    document.getElementById("anneau-unite").textContent = L.unitePct;
+    document.getElementById("t-cal").textContent = L.tCal;
+    document.getElementById("t-carnet").textContent = L.tCarnet;
+    document.getElementById("t-regles").textContent = L.tRegles;
+    document.getElementById("jours-semaine").innerHTML = L.joursSemaine.map(function (x) { return "<span>" + x + "</span>"; }).join("");
+    var spans = document.querySelectorAll("#legende li span");
+    for (var i = 0; i < spans.length; i++) spans[i].textContent = L.legende[i];
+    document.getElementById("regles").innerHTML = L.regles(totalObjectif()).map(function (x) { return "<li>" + x + "</li>"; }).join("");
+    var boutons = document.querySelectorAll(".langues button");
+    for (var k = 0; k < boutons.length; k++) boutons[k].setAttribute("aria-pressed", String(boutons[k].getAttribute("data-langue") === langue));
+    if (!donnees && !erreur) ecrire("tab-texte", '<p class="tab-sur">' + L.chargement + "</p>");
+  }
+
+  function rendre() {
+    if (!donnees) {
+      if (erreur) ecrire("tab-texte", '<p class="tab-grand">' + L.indispo[0] + '</p><p class="tab-sous">' + L.indispo[1] + "</p>");
+      return;
+    }
+    var auj = maintenant().iso;
+    var c = calculer(auj);
+    rendreTableau(c);
+    rendreSemaines(auj);
+    rendreCarnet();
+    rendreMaj();
+    feter(auj, c);
+  }
+
+  function changerLangue(nouvelle) {
+    if (!T[nouvelle] || nouvelle === langue) return;
+    langue = nouvelle;
+    L = T[langue];
+    appliquerStatique();
+    try { localStorage.setItem(CLE_LANGUE, langue); } catch (e) {}
+    // Un lien ?lang= ne doit pas reprendre le dessus sur le choix fait ici.
+    try {
+      var url = new URL(location.href);
+      if (url.searchParams.has("lang")) { url.searchParams.set("lang", langue); history.replaceState(null, "", url); }
+    } catch (e) {}
+    rendre();
+  }
+
+  document.querySelector(".langues").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-langue]");
+    if (b) changerLangue(b.getAttribute("data-langue"));
+  });
+
+  document.getElementById("anneau").addEventListener("click", function () {
+    if (reduit) return;
+    var r = this.getBoundingClientRect();
+    tirer({ particleCount: 40, spread: 70, startVelocity: 30, ticks: 120, origin: { x: (r.left + r.width / 2) / window.innerWidth, y: (r.top + r.height / 2) / window.innerHeight } });
+  });
+
+  function charger() {
+    return fetch("data.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { donnees = d; erreur = false; appliquerStatique(); rendre(); })
+      .catch(function () { erreur = true; rendre(); });
+  }
+
+  appliquerStatique();
+  charger();
+  setInterval(function () { if (donnees) rendre(); }, 30000);
+  setInterval(charger, 300000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) charger(); });
+})();
+</script>
+</body>
+</html>
